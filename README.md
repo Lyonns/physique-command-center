@@ -65,6 +65,7 @@ database's page URL is usually *not* the data source ID.
 | `SESSION_SECRET` | 32+ random characters that sign the login cookie: `openssl rand -base64 32` |
 | `PROFILE_HEIGHT_IN` | Your height in inches (used for FFMI, natural potential, body fat) |
 | `PROFILE_AGE` | Your age (caliper body-fat formula, AI coach) |
+| `PROFILE_BIRTHDATE` | Optional, `YYYY-MM-DD`: keeps the age current automatically (overrides `PROFILE_AGE`) |
 | `PROFILE_LABEL` | Short header text, e.g. `Lean athletic build` |
 | `PROFILE_GOAL` | One phrase for the AI coach, e.g. `a lean 185 lb athletic physique` |
 | `ANTHROPIC_API_KEY` | Optional: only for the "Run analysis" button (console.anthropic.com → API Keys; a run costs a few cents) |
