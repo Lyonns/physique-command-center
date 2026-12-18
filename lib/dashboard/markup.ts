@@ -81,6 +81,14 @@ export const MARKUP = String.raw`
   </div>
 </section>
 
+<section class="wrap" id="cycles" hidden>
+  <h2>Compounds &amp; cycles</h2>
+  <p class="sub">Each run from the Compounds &amp; Cycles table in Notion, with your bodyweight underneath. Runs are also shaded on the history and lift charts. Each card compares the weeks before a run with the weeks during it, next to what studies predict. Diet, training and sleep change over the same weeks, so read it as a rough comparison, not proof. Dashed bars mean the dose or dates are estimated.</p>
+  <p class="sub" id="cycsum" style="margin-top:6px"></p>
+  <div class="panel" style="padding:14px;margin-top:12px"><svg id="cycChart" role="img" aria-label="Compound runs over time with bodyweight"></svg></div>
+  <div class="cgrid" id="cycCards"></div>
+</section>
+
 <section class="wrap" id="lifts">
   <h2>Key lifts</h2>
   <p class="sub">Strength from your Strong workouts, read from the Lift Log in Notion. e1RM is the estimated one-rep max of each session's best set (weight × (1 + reps ÷ 30)). The colored bar grades it against your bodyweight. Gold marks a new all-time best. Click a lift to chart it.</p>

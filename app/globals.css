@@ -196,3 +196,17 @@ svg.tl{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:
 svg.tl.dragging{cursor:grabbing}
 .tlhint{font-size:11px;color:var(--mut);margin:4px 0 0;opacity:.8}
 @media(hover:none){.tlhint{display:none}}
+
+#cycChart{width:100%;height:260px;display:block}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:14px}
+.ccard{padding:16px;display:grid;gap:10px;align-content:start}
+.ccard .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ccard h3{margin:6px 0 0;font-size:17px}
+.ccard p{margin:0}
+.cchip{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid;border-radius:999px;padding:2px 8px}
+.clive{font-size:12px;color:#7cf29a;border:1px solid rgba(124,242,154,.4);border-radius:999px;padding:2px 8px}
+.ctab td small{display:block;color:var(--mut);font-size:11px}
+.cl{font-size:14px}
+.cth{border-top:1px solid rgba(255,255,255,.07);padding-top:10px}
+.cth .alab{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.cth p{font-size:13px;line-height:1.5;color:#c4d3e6;margin:0 0 6px}

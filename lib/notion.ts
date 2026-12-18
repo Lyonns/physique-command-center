@@ -12,7 +12,10 @@ export const SOURCE_ENV = {
   bm: "NOTION_BENCHMARKS_ID", // Benchmark Builds
   nu: "NOTION_DAILY_LOG_ID", // Daily Log (food + weight)
   li: "NOTION_LIFT_LOG_ID", // Lift Log (Strong app import)
+  pr: "NOTION_PROTOCOLS_ID", // Compounds & Cycles (optional)
 } as const;
+/** Tables the dashboard works without: with no ID set they read as empty instead of failing. */
+const OPTIONAL = new Set<string>(["pr"]);
 export const SOURCES = Object.fromEntries(
   Object.entries(SOURCE_ENV).map(([k, env]) => [k, (process.env[env] ?? "").trim()]),
 ) as Record<keyof typeof SOURCE_ENV, string>;
@@ -24,6 +27,7 @@ export const SOURCE_NAMES: Record<SourceKey, string> = {
   bm: "Benchmark Builds",
   nu: "Daily Log",
   li: "Lift Log",
+  pr: "Compounds & Cycles",
 };
 
 type Row = Record<string, string | number | boolean | null>;
@@ -101,6 +105,7 @@ function flatten(props: Record<string, any>): Row {
 
 /** Every row of one data source, following pagination. */
 export async function queryAll(key: SourceKey): Promise<Row[]> {
+  if (!SOURCES[key] && OPTIONAL.has(key)) return [];
   if (!SOURCES[key]) throw new NotionError(500, "missing_id", `${SOURCE_ENV[key]} is not set on the server.`);
   const rows: Row[] = [];
   let cursor: string | undefined;

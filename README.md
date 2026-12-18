@@ -61,6 +61,7 @@ database's page URL is usually *not* the data source ID.
 | --- | --- |
 | `NOTION_TOKEN` | Notion integration secret (step 2) |
 | `NOTION_BODY_LOG_ID`, `NOTION_SCORECARD_ID`, `NOTION_BENCHMARKS_ID`, `NOTION_DAILY_LOG_ID`, `NOTION_LIFT_LOG_ID` | Data source IDs (step 3) |
+| `NOTION_PROTOCOLS_ID` | Optional: data source ID of a **Compounds & Cycles** table (dose tracking). Leave unset to hide that section |
 | `APP_PASSWORD` | The password you type to open your site. You choose it |
 | `SESSION_SECRET` | 32+ random characters that sign the login cookie: `openssl rand -base64 32` |
 | `PROFILE_HEIGHT_IN` | Your height in inches (used for FFMI, natural potential, body fat) |
@@ -87,6 +88,10 @@ Environment Variables. Never commit them.
 - **Daily Log:** morning weight, calories and macros. You can add days from the dashboard.
 - **Lift Log:** one row per exercise per session: Date, Exercise, Top Weight (lb), Top Reps,
   Est 1RM (lb), Sets. A Strong CSV export can be converted into these rows.
+- **Compounds & Cycles (optional):** one row per run of a compound: Compound (title), Category,
+  Start, End (empty while running), Dose, Unit (mg / mcg / IU), Per (Week / Day / Injection),
+  Injections / Week, Dose Confidence (Exact / Estimated), Notes. The dashboard shades each run on
+  the charts and compares before vs during.
 
 ## Changing things
 
