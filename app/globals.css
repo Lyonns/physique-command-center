@@ -34,6 +34,9 @@ section{padding-block:clamp(22px,3vw,40px)}
 .bodywrap{padding:12px;min-height:560px;overflow:hidden}
 .bodywrap::before{content:"";position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(95,212,255,.035) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(95,212,255,.035) 0 1px,transparent 1px 22px);pointer-events:none}
 #body{width:100%;height:100%;min-height:540px;display:block}
+/* Desktop: the body map stays in view beside the right column as you scroll it (it can't grow taller than
+   its width allows, so instead of leaving a gap below it, it follows you down the panel). */
+@media(min-width:881px){.bodywrap{overflow:visible}#body{position:sticky;top:12px;width:100%;height:auto;aspect-ratio:520/600;max-height:calc(100vh - 24px);min-height:0}}
 #body .part{cursor:pointer;transition:filter .2s}
 #body .part:hover,#body .part.sel{filter:brightness(1.35) drop-shadow(0 0 8px currentColor)}
 #body text{font-family:"Chakra Petch";font-size:12px;fill:var(--ink)}
@@ -68,11 +71,14 @@ section{padding-block:clamp(22px,3vw,40px)}
 #body{cursor:pointer}
 .ptype{margin-top:14px;padding:10px 12px;border:1px solid rgba(95,212,255,.25);border-radius:10px;font-size:14px;color:var(--mut)}
 .ptype b{color:var(--ink);font-family:"Chakra Petch";margin-right:6px}
-.phys{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 18px;margin-top:14px}
+.phys{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 16px;margin-top:12px}
 .prow .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px}
 .prow .row small{color:var(--mut)}
 .prow.off{opacity:.55}
 .hist{width:100%;height:200px;display:block;margin-top:4px}
+/* Desktop: the detail panel keeps one fixed height whatever is selected, so picking a body part or the
+   whole physique never pushes the page around. The chart takes whatever room is left. */
+@media(min-width:881px){#detail{height:860px;display:flex;flex-direction:column;overflow-y:auto}#detail>*{flex:none}#detail>svg.hist{flex:1 1 auto;height:auto;min-height:150px}}
 @media(max-width:560px){.boxes{grid-template-columns:repeat(3,minmax(0,1fr))}.bodywrap{min-height:0}#body{min-height:380px}.kpis{grid-template-columns:minmax(0,1fr)}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .fchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--mut);font-weight:600}
