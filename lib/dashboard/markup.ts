@@ -14,14 +14,17 @@ export const MARKUP = String.raw`
 
 <section class="wrap">
   <div class="hero">
-    <div class="panel bodywrap"><svg id="body" viewBox="0 0 520 600" role="img" aria-label="Body map colored by tier for each measured body part"></svg></div>
+    <div class="lcol">
+      <div class="panel bodywrap"><svg id="body" viewBox="0 0 520 600" role="img" aria-label="Body map colored by tier for each measured body part"></svg></div>
+      <div class="panel next"><div><span class="sub">Next check-in</span><br><b id="nextCi">—</b></div><div class="sub" id="nextWhat"></div><div class="due" id="due" aria-live="polite"></div></div>
+    </div>
     <div class="hud">
       <div class="panel lvl"><svg class="ring" id="ring" viewBox="0 0 120 120"></svg><div><h3 id="lvlName">—</h3><p id="lvlTxt">Overall build level: the average tier across every measurement you've logged.</p></div></div>
       <div class="kpis" id="kpis"></div>
-      <div class="panel next"><div><span class="sub">Next check-in</span><br><b id="nextCi">—</b></div><div class="sub" id="nextWhat"></div><div class="due" id="due" aria-live="polite"></div></div>
       <div class="panel" id="detail" style="padding:18px"></div>
     </div>
   </div>
+  <div class="panel histp" id="histp"></div>
 </section>
 
 <section class="wrap" id="metrics">

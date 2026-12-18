@@ -31,12 +31,9 @@ section{padding-block:clamp(22px,3vw,40px)}
 .seg button[aria-pressed=true]{background:rgba(95,212,255,.18);color:var(--ink)}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:stretch}
 @media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
-.bodywrap{padding:12px;min-height:560px;overflow:hidden}
+.bodywrap{padding:12px;overflow:hidden}
 .bodywrap::before{content:"";position:absolute;inset:0;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(95,212,255,.035) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(95,212,255,.035) 0 1px,transparent 1px 22px);pointer-events:none}
-#body{width:100%;height:100%;min-height:540px;display:block}
-/* Desktop: the body map stays in view beside the right column as you scroll it (it can't grow taller than
-   its width allows, so instead of leaving a gap below it, it follows you down the panel). */
-@media(min-width:881px){.bodywrap{overflow:visible}#body{position:sticky;top:12px;width:100%;height:auto;aspect-ratio:520/600;max-height:calc(100vh - 24px);min-height:0}}
+#body{width:100%;height:auto;aspect-ratio:520/600;display:block}
 #body .part{cursor:pointer;transition:filter .2s}
 #body .part:hover,#body .part.sel{filter:brightness(1.35) drop-shadow(0 0 8px currentColor)}
 #body text{font-family:"Chakra Petch";font-size:12px;fill:var(--ink)}
@@ -76,9 +73,23 @@ section{padding-block:clamp(22px,3vw,40px)}
 .prow .row small{color:var(--mut)}
 .prow.off{opacity:.55}
 .hist{width:100%;height:200px;display:block;margin-top:4px}
-/* Desktop: the detail panel keeps one fixed height whatever is selected, so picking a body part or the
-   whole physique never pushes the page around. The chart takes whatever room is left. */
-@media(min-width:881px){#detail{height:860px;display:flex;flex-direction:column;overflow-y:auto}#detail>*{flex:none}#detail>svg.hist{flex:1 1 auto;height:auto;min-height:150px}}
+/* Desktop: the left column (body map + next check-in) sets the height of the top section; the right column
+   is held to that height and the detail panel fills what's left, scrolling inside if it has to. So picking a
+   body part or the whole physique never moves anything on the page. */
+.lcol{display:grid;gap:14px;align-content:start}
+@media(min-width:881px){.hud{contain:size;display:flex;flex-direction:column}#detail{flex:1 1 auto;min-height:0;overflow-y:auto}}
+.histp{margin:20px 0 34px;padding:18px}
+.histp .hist{height:340px}
+.hph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hph>div:first-child{min-width:0;flex:1 1 200px}
+.hph h3{margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psec{margin-top:16px}
+.psec .alab{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.prel{display:block;width:100%;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;margin:0 -8px 4px;text-align:left;color:inherit;cursor:pointer}
+.prel:hover{border-color:rgba(95,212,255,.3)}
+.rtab{width:100%;border-collapse:collapse;font-size:14px}
+.rtab td{padding:6px 4px;border-top:1px solid rgba(255,255,255,.06)}
+.rtab tr:first-child td{border-top:0}
 @media(max-width:560px){.boxes{grid-template-columns:repeat(3,minmax(0,1fr))}.bodywrap{min-height:0}#body{min-height:380px}.kpis{grid-template-columns:minmax(0,1fr)}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .fchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--mut);font-weight:600}
